@@ -7,7 +7,7 @@ namespace ta::engine {
 	enum class commandtype : unit8_t {
 		None , New_order , Cancel , Modify
 	};
-	enum class side : uint8_t {
+	enum class Side : uint8_t {
 		Buy , Sell
 	};
 	enum class ordertype : uint8_t {
@@ -21,7 +21,7 @@ namespace ta::engine {
 		int64_t price;
 		uint64_t qty;
 		uint32_t symbol_id;
-		side side;
+		Side side;
 		ordertype order_type;
 		uint8_t flags;
 		uint8_t pad[5];
