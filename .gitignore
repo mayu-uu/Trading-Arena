@@ -1,0 +1,7 @@
+.vs/
+build/
+x64/
+out/
+*.exe
+*.obj
+*.user
