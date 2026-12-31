@@ -1,3 +1,4 @@
 # Trading-Arena
-Trading Simulation Platform
-Led by Lord Mayukh
+Trading Simulation Platform.
+Features : 
+1. Dedicated Matching engine.
