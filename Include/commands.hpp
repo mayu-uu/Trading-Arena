@@ -34,6 +34,15 @@ namespace ta::engine {
 		uint32_t symbol_id;
 		uint8_t pad[4];
 	};
+    struct ModifyCmd {
+    AccountId account_id{0};
+    ClientOrderId client_order_id{0};
+    OrderId target_order_id{0};
+    PriceTicks new_price_ticks{0};
+    Qty new_qty{0};
+    SymbolId symbol_id{0};
+    uint8_t pad[4]{};
+};
 
 	struct alignas(64) Command {
 		uint64_t ingress_ts_ns;
@@ -44,9 +53,12 @@ namespace ta::engine {
 		union Payload {
 			NewOrderCmd new_order;
 			CancelCmd cancel;
+            ModifyCmd modify;
 		}payload;
 	};
-
+    static_assert(sizeof(NewOrderCmd) == 48);
+    static_assert(sizeof(CancelCmd) == 32);
+    static_assert(sizeof(ModifyCmd) == 48);
 	static_assert(std::is_trivially_copyable_v<Command>);
 	static_assert(std::is_standard_layout_v<Command>);
 	static_assert(sizeof(Command) == 128);
