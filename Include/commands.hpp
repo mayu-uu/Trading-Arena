@@ -4,7 +4,7 @@
 
 namespace ta::engine {
 	
-	enum class commandtype : unit8_t {
+	enum class commandtype : uint8_t {
 		None , New_order , Cancel , Modify
 	};
 	enum class Side : uint8_t {
