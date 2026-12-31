@@ -3,15 +3,15 @@
 #include <type_traits>
 
 namespace ta::engine {
-	
+
 	enum class commandtype : uint8_t {
-		None , New_order , Cancel , Modify
+		None, New_order, Cancel, Modify
 	};
 	enum class Side : uint8_t {
-		Buy , Sell
+		Buy, Sell
 	};
 	enum class ordertype : uint8_t {
-		limit , market
+		limit, market
 	};
 
 	struct NewOrderCmd {
