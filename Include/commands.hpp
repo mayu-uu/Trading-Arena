@@ -56,7 +56,9 @@ namespace ta::engine {
             ModifyCmd modify;
 		}payload;
 	};
-
+    static_assert(sizeof(NewOrderCmd) == 48);
+    static_assert(sizeof(CancelCmd) == 32);
+    static_assert(sizeof(ModifyCmd) == 48);
 	static_assert(std::is_trivially_copyable_v<Command>);
 	static_assert(std::is_standard_layout_v<Command>);
 	static_assert(sizeof(Command) == 128);
