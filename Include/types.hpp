@@ -71,7 +71,7 @@ namespace ta::engine {
 	}
 
 	[[nodiscard]] constexpr bool has_flags(OrderFlags test, OrderFlags flag)noexcept {
-		return (test & flag) != orderflags::None;
+		return (test & flag) != OrderFlags::None;
 	}
 
 	template<typename T>
