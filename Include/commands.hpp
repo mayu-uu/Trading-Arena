@@ -15,14 +15,14 @@ namespace ta::engine {
 	};
 
 	struct NewOrderCmd {
-		uint64_t account_id;
-		uint64_t client_order_id;
-		uint64_t order_id;
-		int64_t price;
-		uint64_t qty;
-		uint32_t symbol_id;
+		uint64_t AccountId;
+		uint64_t ClientOrderId;
+		uint64_t OrderId;
+		int64_t Price;
+		uint64_t Qty;
+		uint32_t SymbolId;
 		Side side;
-		ordertype order_type;
+		ordertype OrderType;
 		uint8_t flags;
 		uint8_t pad[1];
 	};
