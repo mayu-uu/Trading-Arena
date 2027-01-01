@@ -45,16 +45,20 @@ namespace ta::engine {
 	};
 
 	enum class RejectReason : uint8_t {
-		None,
-		AbiMismatch,
-		UnknownCommand,
-		InvalidSymbol,
-		InvalidQty,
-		InvalidPrice,
-		InsufficientMargin,
-		InsufficientAsset,
-		OrderNotFound,
-		ReduceOnlyViolation
+		None=0,
+		AbiMismatch=1,
+		UnknownCommand=2,
+        UnknownAccount=3,
+		InvalidSymbol=4,
+		InvalidQty=5,
+		InvalidPrice=6,
+		InsufficientMargin=7,
+		InsufficientAsset=8,
+		OrderNotFound=9,
+        DuplicateOrderId=10,
+		ReduceOnlyViolation=11,
+        PostOnlyWouldCross=12,
+		FillOrKillUnavailable=13
 	};
 
 	[[nodiscard]] constexpr orderflags operator|(orderflags lhs, orderflags rhs)noexcept {
