@@ -35,12 +35,12 @@ namespace ta::engine {
 		uint8_t pad[4];
 	};
     struct ModifyCmd {
-    AccountId account_id{0};
-    ClientOrderId client_order_id{0};
-    OrderId target_order_id{0};
-    PriceTicks new_price_ticks{0};
-    Qty new_qty{0};
-    SymbolId symbol_id{0};
+    uint64_t account_id{0};
+    uint64_t client_order_id{0};
+    uint64_t target_order_id{0};
+    uint64_t new_price_ticks{0};
+    uint64_t new_qty{0};
+    uint32_t symbol_id{0};
     uint8_t pad[4]{};
 };
 
