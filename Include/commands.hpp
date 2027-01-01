@@ -24,7 +24,7 @@ namespace ta::engine {
 		Side side;
 		ordertype order_type;
 		uint8_t flags;
-		uint8_t pad[5];
+		uint8_t pad[1];
 	};
 
 	struct CancelCmd {
