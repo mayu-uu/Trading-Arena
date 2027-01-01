@@ -1,6 +1,5 @@
 
 #pragma once
-#include "commands.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <type_traits>
@@ -26,6 +25,16 @@ namespace ta::engine {
 	inline constexpr symbol_id k_invalid_symbol_id = 0;
 	inline constexpr price k_invalid_price = 0;
 	inline constexpr seqnum k_invalid_seq = 0;
+
+	enum class commandtype : uint8_t {
+		None, New_order, Cancel, Modify
+	};
+	enum class Side : uint8_t {
+		Buy, Sell
+	};
+	enum class ordertype : uint8_t {
+		limit, market
+	};
 
 	enum class orderflags : uint8_t {
 		None = 0,

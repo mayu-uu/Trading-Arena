@@ -24,7 +24,7 @@ namespace ta::engine {
 		Side side;
 		ordertype order_type;
 		uint8_t flags;
-		uint8_t pad[5];
+		uint8_t pad[1];
 	};
 
 	struct CancelCmd {
@@ -35,14 +35,14 @@ namespace ta::engine {
 		uint8_t pad[4];
 	};
     struct ModifyCmd {
-    uint64_t account_id{0};
-    uint64_t client_order_id{0};
-    uint64_t target_order_id{0};
-    uint64_t new_price_ticks{0};
-    uint64_t new_qty{0};
-    uint32_t symbol_id{0};
-    uint8_t pad[4]{};
-};
+		uint64_t account_id{0};
+		uint64_t client_order_id{0};
+		uint64_t target_order_id{0};
+		uint64_t new_price_ticks{0};
+		uint64_t new_qty{0};
+		uint32_t symbol_id{0};
+		uint8_t pad[4]{};
+	};
 
 	struct alignas(64) Command {
 		uint64_t ingress_ts_ns;
@@ -61,5 +61,5 @@ namespace ta::engine {
     static_assert(sizeof(ModifyCmd) == 48);
 	static_assert(std::is_trivially_copyable_v<Command>);
 	static_assert(std::is_standard_layout_v<Command>);
-	static_assert(sizeof(Command) == 128);
+	static_assert(sizeof(Command) == 64);
 }
