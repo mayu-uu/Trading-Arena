@@ -1,65 +1,61 @@
 #pragma once
+
 #include <cstdint>
 #include <type_traits>
+#include "types.hpp"
 
 namespace ta::engine {
 
-	enum class commandtype : uint8_t {
-		None, New_order, Cancel, Modify
-	};
-	enum class Side : uint8_t {
-		Buy, Sell
-	};
-	enum class ordertype : uint8_t {
-		limit, market
-	};
+struct NewOrderCmd {
+    account_id account{k_invalid_account_id};
+    client_order_id client_order{k_invalid_client_order_id};
+    order_id order{k_invalid_order_id};
+    price price_ticks{k_invalid_price};
+    qty quantity{0};
+    symbol_id symbol{k_invalid_symbol_id};
+    Side side{Side::Buy};
+    OrderType type{OrderType::Limit};
+    OrderFlags flags{OrderFlags::None};
+    uint8_t pad[1]{};
+};
 
-	struct NewOrderCmd {
-		uint64_t AccountId;
-		uint64_t ClientOrderId;
-		uint64_t OrderId;
-		int64_t Price;
-		uint64_t Qty;
-		uint32_t SymbolId;
-		Side side;
-		ordertype OrderType;
-		uint8_t flags;
-		uint8_t pad[1];
-	};
+struct CancelCmd {
+    account_id account{k_invalid_account_id};
+    client_order_id client_order{k_invalid_client_order_id};
+    order_id target_order{k_invalid_order_id};
+    symbol_id symbol{k_invalid_symbol_id};
+    uint8_t pad[4]{};
+};
 
-	struct CancelCmd {
-		uint64_t account_id;
-		uint64_t client_order_id;
-		uint64_t target_order_id;
-		uint32_t symbol_id;
-		uint8_t pad[4];
-	};
-    struct ModifyCmd {
-		uint64_t account_id{0};
-		uint64_t client_order_id{0};
-		uint64_t target_order_id{0};
-		uint64_t new_price_ticks{0};
-		uint64_t new_qty{0};
-		uint32_t symbol_id{0};
-		uint8_t pad[4]{};
-	};
+struct ModifyCmd {
+    account_id account{k_invalid_account_id};
+    client_order_id client_order{k_invalid_client_order_id};
+    order_id target_order{k_invalid_order_id};
+    price new_price_ticks{k_invalid_price};
+    qty new_qty{0};
+    symbol_id symbol{k_invalid_symbol_id};
+    uint8_t pad[4]{};
+};
 
-	struct alignas(64) Command {
-		uint64_t ingress_ts_ns;
-		uint32_t symbol_id;
-		uint16_t abi_version;
-		commandtype type;
-		uint8_t pad[1];
-		union Payload {
-			NewOrderCmd new_order;
-			CancelCmd cancel;
-            ModifyCmd modify;
-		}payload;
-	};
-    static_assert(sizeof(NewOrderCmd) == 48);
-    static_assert(sizeof(CancelCmd) == 32);
-    static_assert(sizeof(ModifyCmd) == 48);
-	static_assert(std::is_trivially_copyable_v<Command>);
-	static_assert(std::is_standard_layout_v<Command>);
-	static_assert(sizeof(Command) == 64);
-}
+struct alignas(kCacheLineSize) Command {
+    timestamp_ns ingress_ts_ns{0};
+    symbol_id symbol{k_invalid_symbol_id};
+    uint16_t abi_version{kCommandAbiVersion};
+    CommandType type{CommandType::None};
+    uint8_t pad[1]{};
+
+    union Payload {
+        NewOrderCmd new_order{};
+        CancelCmd cancel;
+        ModifyCmd modify;
+    } payload{};
+};
+
+static_assert(sizeof(NewOrderCmd) == 48);
+static_assert(sizeof(CancelCmd) == 32);
+static_assert(sizeof(ModifyCmd) == 48);
+static_assert(std::is_trivially_copyable_v<Command>);
+static_assert(std::is_standard_layout_v<Command>);
+static_assert(sizeof(Command) == 64);
+
+} // namespace ta::engine
