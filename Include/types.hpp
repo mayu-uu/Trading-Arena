@@ -27,13 +27,13 @@ namespace ta::engine {
 	inline constexpr seqnum k_invalid_seq = 0;
 
 	enum class commandtype : uint8_t {
-		None, New_order, Cancel, Modify
+		None=0, New_order=1, Cancel=2, Modify=3
 	};
 	enum class Side : uint8_t {
-		Buy, Sell
+		Buy=0, Sell=1
 	};
 	enum class ordertype : uint8_t {
-		limit, market
+	  Limit=0, Market=1
 	};
 
 	enum class orderflags : uint8_t {
