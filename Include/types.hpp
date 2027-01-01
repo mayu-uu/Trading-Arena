@@ -7,6 +7,7 @@
 namespace ta::engine {
 	inline constexpr std::size_t kCacheLineSize = 64;
 	inline constexpr uint16_t kEventAbiVersion = 1;
+    inline constexpr uint16_t kCommandAbiVersion=1;
 
 	using account_id = uint64_t;
 	using order_id = uint64_t;
@@ -26,17 +27,17 @@ namespace ta::engine {
 	inline constexpr price k_invalid_price = 0;
 	inline constexpr seqnum k_invalid_seq = 0;
 
-	enum class commandtype : uint8_t {
+	enum class CommandType : uint8_t {
 		None=0, New_order=1, Cancel=2, Modify=3
 	};
 	enum class Side : uint8_t {
 		Buy=0, Sell=1
 	};
-	enum class ordertype : uint8_t {
+	enum class OrderType : uint8_t {
 	  Limit=0, Market=1
 	};
 
-	enum class orderflags : uint8_t {
+	enum class OrderFlags : uint8_t {
 		None = 0,
 		PostOnly = 1u << 0,
 		ImmediateOrCancel = 1u << 1,
@@ -61,15 +62,15 @@ namespace ta::engine {
 		FillOrKillUnavailable=13
 	};
 
-	[[nodiscard]] constexpr orderflags operator|(orderflags lhs, orderflags rhs)noexcept {
-		return static_cast<orderflags>(static_cast<uint8_t>(lhs) | static_cast<uint8_t>(rhs));
+	[[nodiscard]] constexpr OrderFlags operator|(OrderFlags lhs, OrderFlags rhs)noexcept {
+		return static_cast<OrderFlags>(static_cast<uint8_t>(lhs) | static_cast<uint8_t>(rhs));
 	}
 
-	[[nodiscard]] constexpr orderflags operator&(orderflags lhs, orderflags rhs)noexcept {
-		return static_cast<orderflags>(static_cast<orderflags>(lhs) & static_cast<orderflags>(rhs));
+	[[nodiscard]] constexpr OrderFlags operator&(OrderFlags lhs, OrderFlags rhs)noexcept {
+		return static_cast<OrderFlags>(static_cast<uint8_t>(lhs) & static_cast<uint8_t>(rhs));
 	}
 
-	[[nodiscard]] constexpr bool has_flags(orderflags test, orderflags flag)noexcept {
+	[[nodiscard]] constexpr bool has_flags(OrderFlags test, OrderFlags flag)noexcept {
 		return (test & flag) != orderflags::None;
 	}
 
@@ -81,8 +82,9 @@ namespace ta::engine {
 	}
 	inline void assert_enum_contracts() noexcept {
 		assert_enum<Side>();
-		assert_enum<ordertype>();
-		assert_enum<orderflags>();
+		assert_enum<OrderType>();
+		assert_enum<OrderFlags>();
 		assert_enum<RejectReason>();
+		assert_enum<CommandType>();
 	}
 }
