@@ -63,7 +63,7 @@ private:
 
     struct OrderLocation {
         Side side{Side::Buy};
-        price price_ticks{k_invalid_price};
+        OrderKey key{};
         LevelQueue::iterator iter{};
     };
 
